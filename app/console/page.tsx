@@ -2,29 +2,12 @@ import Link from "next/link";
 
 export const metadata = { title: "Console" };
 
-// Fleet is a separate deployed app, not a /console/* route, so it links out.
-const FLEET_URL =
-  process.env.NEXT_PUBLIC_FLEET_URL ?? "https://fleet.vishal.pa.thak.io";
-
 const TOOLS = [
   {
     href: "/console/jobs",
     name: "Job pipeline",
     blurb:
       "Hunt → tailor → review queue, with run controls and cost insights.",
-  },
-  {
-    href: "/console/credits",
-    name: "Card-tracker",
-    blurb:
-      "Statement-credit recovery across Amex + Chase — captured, remaining, and what's about to expire.",
-  },
-  {
-    href: FLEET_URL,
-    name: "Fleet",
-    blurb:
-      "Realtime telemetry over every machine — heartbeats, running jobs, and dispatch.",
-    external: true,
   },
 ];
 
@@ -67,15 +50,9 @@ export default function ConsoleHome() {
           );
           return (
             <li key={tool.href}>
-              {tool.external ? (
-                <a href={tool.href} className={cardClassName}>
-                  {inner}
-                </a>
-              ) : (
-                <Link href={tool.href} className={cardClassName}>
-                  {inner}
-                </Link>
-              )}
+              <Link href={tool.href} className={cardClassName}>
+                {inner}
+              </Link>
             </li>
           );
         })}

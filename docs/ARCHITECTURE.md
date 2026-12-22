@@ -14,7 +14,7 @@ standalone HTML renders (Mermaid via CDN, light theme) live in
 console, API layer, server lib helpers); grey boxes are external systems
 (Supabase, GitHub, Anthropic, Vercel); the amber box mirrors job-pipeline's
 canonical status enum. The console also fronts non-job-pipeline tabs (Amex
-credit tracker, trading-agent, fleet) — those are collapsed into single boxes
+trading-agent) — those are collapsed into single boxes
 since their internals aren't load-bearing here.
 
 ```mermaid
@@ -33,7 +33,7 @@ flowchart TD
 
     subgraph CONSOLE["Console — operator cockpit (app/console/)"]
         CJ["Jobs tab<br/>BrowseView, ReviewPanel, RunsPanel,<br/>ManualTailorPanel, WatcherPanel, MatchAgent, stories, insights"]
-        CO["Other tabs<br/>credits (Amex tracker), agents (fleet)"]
+        CO["Other tabs<br/>agents"]
     end
 
     subgraph API["API layer (app/api/)"]
@@ -50,7 +50,7 @@ flowchart TD
         LD["github-dispatch.ts<br/>workflow_dispatch"]
         LS["supabase.ts / supabase-admin.ts<br/>service-role client"]
         LST["job-status.generated.ts<br/>mirrors jobpipe status enum"]:::spine
-        LO["agent-spend / cost-events / fleet-status<br/>other tabs' telemetry"]
+        LO["agent-spend / cost-events<br/>other tabs' telemetry"]
     end
 
     SUPA[("Supabase<br/>Postgres jobs/runs/application_attempts + Storage")]:::external

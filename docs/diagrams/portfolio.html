@@ -68,7 +68,7 @@
     <div class="legend">
       <strong>Legend:</strong> yellow subgraphs are in-repo areas (public site, auth gate, console, API layer, server lib helpers);
       grey boxes are external systems (Supabase, GitHub, Anthropic, Vercel); the amber box mirrors job-pipeline's canonical status
-      enum. The console also fronts non-job-pipeline tabs (Amex credit tracker, trading-agent, fleet) — those are collapsed into
+      enum. The console also fronts non-job-pipeline tabs (trading-agent) — those are collapsed into
       single boxes since their internals aren't load-bearing here.
     </div>
   </header>
@@ -90,7 +90,7 @@ flowchart TD
 
     subgraph CONSOLE["Console — operator cockpit (app/console/)"]
         CJ["Jobs tab&lt;br/&gt;BrowseView, ReviewPanel, RunsPanel,&lt;br/&gt;ManualTailorPanel, WatcherPanel, MatchAgent, stories, insights"]
-        CO["Other tabs&lt;br/&gt;credits (Amex tracker), agents (fleet)"]
+        CO["Other tabs&lt;br/&gt;agents"]
     end
 
     subgraph API["API layer (app/api/)"]
@@ -107,7 +107,7 @@ flowchart TD
         LD["github-dispatch.ts&lt;br/&gt;workflow_dispatch"]
         LS["supabase.ts / supabase-admin.ts&lt;br/&gt;service-role client"]
         LST["job-status.generated.ts&lt;br/&gt;mirrors jobpipe status enum"]:::spine
-        LO["agent-spend / cost-events / fleet-status&lt;br/&gt;other tabs' telemetry"]
+        LO["agent-spend / cost-events&lt;br/&gt;other tabs' telemetry"]
     end
 
     SUPA[("Supabase&lt;br/&gt;Postgres jobs/runs/application_attempts + Storage")]:::external
