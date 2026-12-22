@@ -11,15 +11,14 @@ import { vane } from "./vane";
 import { papercuts } from "./papercuts";
 import { jobPipeline } from "./job-pipeline";
 import { cellularGaits } from "./cellular-gaits";
-import { fleetControlSystem } from "./fleet-control-system";
 import { thisSite } from "./this-site";
 
 export * from "./schema";
 
 // Array order is the display order and must match ascending `num` plates
 // (enforced below) — vane holds the B-01 slot, "This site"
-// stays the closing B-06 entry.
-const RAW: Project[] = [vane, papercuts, jobPipeline, cellularGaits, fleetControlSystem, thisSite];
+// stays the closing B-05 entry.
+const RAW: Project[] = [vane, papercuts, jobPipeline, cellularGaits, thisSite];
 
 // Build-time integrity guard. Plain TS (no zod in the client bundle): runs at
 // module load, so a malformed or duplicated entry throws and fails the build.

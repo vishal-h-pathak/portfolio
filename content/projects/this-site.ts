@@ -1,7 +1,7 @@
 import type { Project } from "./schema";
 
 export const thisSite: Project = {
-  num: "B-06",
+  num: "B-05",
   slug: "this-site",
   tier: "project",
   domain: "site",
